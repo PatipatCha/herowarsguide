@@ -1,4 +1,4 @@
-import { JSONFile, Low } from 'lowdb';
+import { JSONFileSyncPreset } from 'lowdb/node';
 import path from 'path';
 
 export type Admin = {
@@ -35,30 +35,7 @@ if (isProduction) {
   filePath = path.join(process.cwd(), 'db.json');
 }
 
-const adapter = new JSONFile<Data>(filePath);
-const db = new Low<Data>(adapter, defaultData);
-
-async function initializeDb() {
-  try {
-    await db.read();
-    if (db.data === null) {
-      db.data = defaultData;
-      await db.write();
-    }
-  } catch (e: any) {
-    // If the file doesn't exist, LowDB throws an error.
-    // In this case, we initialize it with default data.
-    if (e.code === 'ENOENT' || db.data === null) {
-      db.data = defaultData;
-      await db.write();
-    } else {
-      console.error('Failed to initialize database:', e);
-      throw e;
-    }
-  }
-}
-
-// Initialize the database when the module is loaded.
-initializeDb().catch(console.error);
+const db = JSONFileSyncPreset<Data>(filePath, defaultData);
+db.write()
 
 export { db };
