@@ -20,11 +20,9 @@ export default function Home() {
   const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
-    async function fetchHeroes() {
-      const heroData = await getAllHeroes();
-      setHeroes(heroData);
-    }
-    fetchHeroes();
+    // Fetch heroes from the local db file. This is a synchronous operation.
+    const heroData = getAllHeroes();
+    setHeroes(heroData);
   }, []);
 
   const getTierBadgeVariant = (tier: string) => {
