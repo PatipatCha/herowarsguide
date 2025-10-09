@@ -1,5 +1,8 @@
-import { kv } from '@vercel/kv';
+import Redis from 'ioredis';
 import data from './heroes-data.json';
+
+// Initialize Redis client from the environment variable
+const redis = new Redis(process.env.REDIS_URL as string);
 
 export type Hero = {
   index: number;
@@ -17,17 +20,17 @@ export type Hero = {
 
 // Helper function to seed the database if it's empty
 async function seedData() {
-  const heroesExist = await kv.exists('heroes');
+  const heroesExist = await redis.exists('heroes');
   if (!heroesExist) {
     console.log('Seeding database with initial hero data...');
     // Use a pipeline to set all heroes in a single transaction
-    const pipe = kv.pipeline();
+    const pipe = redis.pipeline();
     (data as Hero[]).forEach(hero => {
-      pipe.hset(`hero:${hero.index}`, hero);
+      pipe.set(`hero:${hero.index}`, JSON.stringify(hero));
     });
     // Also store a simple list of all hero keys for easy retrieval
     const heroKeys = (data as Hero[]).map(hero => `hero:${hero.index}`);
-    pipe.set('heroes', heroKeys);
+    pipe.rpush('heroes', ...heroKeys);
     
     await pipe.exec();
     console.log('Database seeded.');
@@ -37,13 +40,17 @@ async function seedData() {
 // Function to get all heroes
 export async function getAllHeroes(): Promise<Hero[]> {
   await seedData();
-  const heroKeys = await kv.get<string[]>('heroes');
+  const heroKeys = await redis.lrange('heroes', 0, -1);
 
   if (!heroKeys || heroKeys.length === 0) {
     return [];
   }
 
-  const heroes = await kv.mget<Hero[]>(...heroKeys);
+  const heroesJson = await redis.mget(...heroKeys);
+  const heroes = heroesJson
+    .filter((heroJson): heroJson is string => heroJson !== null)
+    .map(heroJson => JSON.parse(heroJson));
+
   // Sort by index to maintain original order
   return heroes.filter(Boolean).sort((a, b) => a.index - b.index);
 }
