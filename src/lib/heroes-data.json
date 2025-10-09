@@ -1,1 +1,1084 @@
-null
+[
+  {
+    "index": 1,
+    "name": "Chabba",
+    "Role": [
+      "Tank"
+    ],
+    "Position": "Front",
+    "Faction": "Nature",
+    "Tier": "A",
+    "HealthMax": 1367201,
+    "PhysicalAttackMax": 52003,
+    "MagicAttackMax": 13733,
+    "ArmorMax": 61829,
+    "MagicDefenseMax": 55243
+  },
+  {
+    "index": 2,
+    "name": "Aurora",
+    "Role": [
+      "Tank"
+    ],
+    "Position": "Front",
+    "Faction": "Nature",
+    "Tier": "A+",
+    "HealthMax": 1110777,
+    "PhysicalAttackMax": 26994,
+    "MagicAttackMax": 52133,
+    "ArmorMax": 18907,
+    "MagicDefenseMax": 8302
+  },
+  {
+    "index": 3,
+    "name": "Cleaver",
+    "Role": [
+      "Tank"
+    ],
+    "Position": "Front",
+    "Faction": "Chaos",
+    "Tier": "A",
+    "HealthMax": 1156546,
+    "PhysicalAttackMax": 52376,
+    "MagicAttackMax": 13145,
+    "ArmorMax": 45082,
+    "MagicDefenseMax": 39936
+  },
+  {
+    "index": 4,
+    "name": "Corvus",
+    "Role": [
+      "Tank"
+    ],
+    "Position": "Front",
+    "Faction": "Eternity",
+    "Tier": "S",
+    "HealthMax": 1534388,
+    "PhysicalAttackMax": 52519,
+    "MagicAttackMax": 13401,
+    "ArmorMax": 53666,
+    "MagicDefenseMax": 41100
+  },
+  {
+    "index": 5,
+    "name": "Luther",
+    "Role": [
+      "Tank"
+    ],
+    "Position": "Front",
+    "Faction": "Honor",
+    "Tier": "S",
+    "HealthMax": 1562002,
+    "PhysicalAttackMax": 52914,
+    "MagicAttackMax": 13178,
+    "ArmorMax": 56298,
+    "MagicDefenseMax": 43017
+  },
+  {
+    "index": 6,
+    "name": "Ziri",
+    "Role": [
+      "Tank"
+    ],
+    "Position": "Front",
+    "Faction": "Mystery",
+    "Tier": "A",
+    "HealthMax": 1367201,
+    "PhysicalAttackMax": 52003,
+    "MagicAttackMax": 13733,
+    "ArmorMax": 61829,
+    "MagicDefenseMax": 55243
+  },
+  {
+    "index": 7,
+    "name": "Rufus",
+    "Role": [
+      "Tank"
+    ],
+    "Position": "Front",
+    "Faction": "Mystery",
+    "Tier": "S+",
+    "HealthMax": 1750000,
+    "PhysicalAttackMax": 60000,
+    "MagicAttackMax": 15000,
+    "ArmorMax": 65000,
+    "MagicDefenseMax": 58000
+  },
+  {
+    "index": 8,
+    "name": "Julius",
+    "Role": [
+      "Tank"
+    ],
+    "Position": "Front",
+    "Faction": "Progress",
+    "Tier": "S+",
+    "HealthMax": 1800000,
+    "PhysicalAttackMax": 61000,
+    "MagicAttackMax": 15500,
+    "ArmorMax": 67000,
+    "MagicDefenseMax": 59000
+  },
+  {
+    "index": 9,
+    "name": "Astaroth",
+    "Role": [
+      "Tank"
+    ],
+    "Position": "Front",
+    "Faction": "Chaos",
+    "Tier": "S",
+    "HealthMax": 1600000,
+    "PhysicalAttackMax": 54000,
+    "MagicAttackMax": 14000,
+    "ArmorMax": 60000,
+    "MagicDefenseMax": 56000
+  },
+  {
+    "index": 10,
+    "name": "Mushy and Shroom",
+    "Role": [
+      "Tank"
+    ],
+    "Position": "Front",
+    "Faction": "Nature",
+    "Tier": "S",
+    "HealthMax": 1450000,
+    "PhysicalAttackMax": 53000,
+    "MagicAttackMax": 13500,
+    "ArmorMax": 61000,
+    "MagicDefenseMax": 55000
+  },
+  {
+    "index": 11,
+    "name": "Galahad",
+    "Role": [
+      "Warrior"
+    ],
+    "Position": "Front",
+    "Faction": "Honor",
+    "Tier": "B",
+    "HealthMax": 900000,
+    "PhysicalAttackMax": 40000,
+    "MagicAttackMax": 10000,
+    "ArmorMax": 35000,
+    "MagicDefenseMax": 20000
+  },
+  {
+    "index": 12,
+    "name": "Kayla",
+    "Role": [
+      "Warrior"
+    ],
+    "Position": "Front",
+    "Faction": "Chaos",
+    "Tier": "S+",
+    "HealthMax": 412786,
+    "PhysicalAttackMax": 99771,
+    "MagicAttackMax": 13172,
+    "ArmorMax": 45500,
+    "MagicDefenseMax": 20544
+  },
+  {
+    "index": 13,
+    "name": "Tristan",
+    "Role": [
+      "Warrior"
+    ],
+    "Position": "Front",
+    "Faction": "Honor",
+    "Tier": "S+",
+    "HealthMax": 1075265,
+    "PhysicalAttackMax": 75380,
+    "MagicAttackMax": 13825,
+    "ArmorMax": 43040,
+    "MagicDefenseMax": 18395
+  },
+  {
+    "index": 14,
+    "name": "Oya",
+    "Role": [
+      "Warrior"
+    ],
+    "Position": "Front",
+    "Faction": "Nature",
+    "Tier": "S",
+    "HealthMax": 1200000,
+    "PhysicalAttackMax": 52000,
+    "MagicAttackMax": 13000,
+    "ArmorMax": 43000,
+    "MagicDefenseMax": 20000
+  },
+  {
+    "index": 15,
+    "name": "Ishmael",
+    "Role": [
+      "Warrior"
+    ],
+    "Position": "Front",
+    "Faction": "Honor",
+    "Tier": "B",
+    "HealthMax": 850000,
+    "PhysicalAttackMax": 42000,
+    "MagicAttackMax": 9000,
+    "ArmorMax": 30000,
+    "MagicDefenseMax": 18000
+  },
+  {
+    "index": 16,
+    "name": "K'arkh",
+    "Role": [
+      "Warrior"
+    ],
+    "Position": "Front",
+    "Faction": "Eternity",
+    "Tier": "A",
+    "HealthMax": 1000000,
+    "PhysicalAttackMax": 48000,
+    "MagicAttackMax": 11000,
+    "ArmorMax": 40000,
+    "MagicDefenseMax": 22000
+  },
+  {
+    "index": 17,
+    "name": "Markus",
+    "Role": [
+      "Healer"
+    ],
+    "Position": "Front",
+    "Faction": "Honor",
+    "Tier": "C",
+    "HealthMax": 700000,
+    "PhysicalAttackMax": 20000,
+    "MagicAttackMax": 40000,
+    "ArmorMax": 15000,
+    "MagicDefenseMax": 30000
+  },
+  {
+    "index": 18,
+    "name": "Andvari",
+    "Role": [
+      "Control"
+    ],
+    "Position": "Front",
+    "Faction": "Mystery",
+    "Tier": "S",
+    "HealthMax": 1100000,
+    "PhysicalAttackMax": 30000,
+    "MagicAttackMax": 45000,
+    "ArmorMax": 20000,
+    "MagicDefenseMax": 35000
+  },
+  {
+    "index": 19,
+    "name": "Yasmine",
+    "Role": [
+      "Warrior"
+    ],
+    "Position": "Front",
+    "Faction": "Nature",
+    "Tier": "S",
+    "HealthMax": 1200000,
+    "PhysicalAttackMax": 52000,
+    "MagicAttackMax": 13000,
+    "ArmorMax": 43000,
+    "MagicDefenseMax": 20000
+  },
+  {
+    "index": 20,
+    "name": "Ninja Turtles",
+    "Role": [
+      "Warrior"
+    ],
+    "Position": "Front",
+    "Faction": "Nature",
+    "Tier": "A",
+    "HealthMax": 950000,
+    "PhysicalAttackMax": 45000,
+    "MagicAttackMax": 11000,
+    "ArmorMax": 37000,
+    "MagicDefenseMax": 19000
+  },
+  {
+    "index": 21,
+    "name": "Elmir",
+    "Role": [
+      "Warrior"
+    ],
+    "Position": "Front",
+    "Faction": "Nature",
+    "Tier": "B",
+    "HealthMax": 850000,
+    "PhysicalAttackMax": 42000,
+    "MagicAttackMax": 10000,
+    "ArmorMax": 35000,
+    "MagicDefenseMax": 18000
+  },
+  {
+    "index": 22,
+    "name": "Qing Mao",
+    "Role": [
+      "Warrior"
+    ],
+    "Position": "Front",
+    "Faction": "Honor",
+    "Tier": "A",
+    "HealthMax": 1000000,
+    "PhysicalAttackMax": 47000,
+    "MagicAttackMax": 12000,
+    "ArmorMax": 40000,
+    "MagicDefenseMax": 21000
+  },
+  {
+    "index": 23,
+    "name": "Satori",
+    "Role": [
+      "Mage"
+    ],
+    "Position": "Front",
+    "Faction": "Mystery",
+    "Tier": "S+",
+    "HealthMax": 900000,
+    "PhysicalAttackMax": 25000,
+    "MagicAttackMax": 60000,
+    "ArmorMax": 15000,
+    "MagicDefenseMax": 40000
+  },
+  {
+    "index": 24,
+    "name": "Alvanor",
+    "Role": [
+      "Support"
+    ],
+    "Position": "Front",
+    "Faction": "Nature",
+    "Tier": "A",
+    "HealthMax": 800000,
+    "PhysicalAttackMax": 20000,
+    "MagicAttackMax": 50000,
+    "ArmorMax": 14000,
+    "MagicDefenseMax": 35000
+  },
+  {
+    "index": 25,
+    "name": "Maya",
+    "Role": [
+      "Support"
+    ],
+    "Position": "Mid",
+    "Faction": "Mystery",
+    "Tier": "B",
+    "HealthMax": 650000,
+    "PhysicalAttackMax": 18000,
+    "MagicAttackMax": 45000,
+    "ArmorMax": 12000,
+    "MagicDefenseMax": 30000
+  },
+  {
+    "index": 26,
+    "name": "Arachne",
+    "Role": [
+      "Control"
+    ],
+    "Position": "Mid",
+    "Faction": "Progress",
+    "Tier": "C",
+    "HealthMax": 600000,
+    "PhysicalAttackMax": 15000,
+    "MagicAttackMax": 40000,
+    "ArmorMax": 10000,
+    "MagicDefenseMax": 25000
+  },
+  {
+    "index": 27,
+    "name": "Guus",
+    "Role": [
+      "Healer"
+    ],
+    "Position": "Mid",
+    "Faction": "Honor",
+    "Tier": "S+",
+    "HealthMax": 800000,
+    "PhysicalAttackMax": 21000,
+    "MagicAttackMax": 55000,
+    "ArmorMax": 14000,
+    "MagicDefenseMax": 37000
+  },
+  {
+    "index": 28,
+    "name": "Dante",
+    "Role": [
+      "Marksman"
+    ],
+    "Position": "Mid",
+    "Faction": "Eternity",
+    "Tier": "S+",
+    "HealthMax": 900000,
+    "PhysicalAttackMax": 60000,
+    "MagicAttackMax": 15000,
+    "ArmorMax": 20000,
+    "MagicDefenseMax": 40000
+  },
+  {
+    "index": 29,
+    "name": "Krista",
+    "Role": [
+      "Support"
+    ],
+    "Position": "Mid",
+    "Faction": "Chaos",
+    "Tier": "S+",
+    "HealthMax": 850000,
+    "PhysicalAttackMax": 22000,
+    "MagicAttackMax": 52000,
+    "ArmorMax": 15000,
+    "MagicDefenseMax": 36000
+  },
+  {
+    "index": 30,
+    "name": "Keira",
+    "Role": [
+      "Marksman"
+    ],
+    "Position": "Mid",
+    "Faction": "Eternity",
+    "Tier": "A",
+    "HealthMax": 700000,
+    "PhysicalAttackMax": 45000,
+    "MagicAttackMax": 12000,
+    "ArmorMax": 13000,
+    "MagicDefenseMax": 25000
+  },
+  {
+    "index": 31,
+    "name": "Judge",
+    "Role": [
+      "Control"
+    ],
+    "Position": "Mid",
+    "Faction": "Progress",
+    "Tier": "A",
+    "HealthMax": 750000,
+    "PhysicalAttackMax": 23000,
+    "MagicAttackMax": 48000,
+    "ArmorMax": 14000,
+    "MagicDefenseMax": 30000
+  },
+   {
+    "index": 32,
+    "name": "Tempus",
+    "Role": [
+      "Support"
+    ],
+    "Position": "Mid",
+    "Faction": "Eternity",
+    "Tier": "S+",
+    "HealthMax": 900000,
+    "PhysicalAttackMax": 25000,
+    "MagicAttackMax": 58000,
+    "ArmorMax": 15000,
+    "MagicDefenseMax": 38000
+  },
+  {
+    "index": 33,
+    "name": "Morrigan",
+    "Role": [
+      "Support"
+    ],
+    "Position": "Mid",
+    "Faction": "Eternity",
+    "Tier": "S",
+    "HealthMax": 800000,
+    "PhysicalAttackMax": 24000,
+    "MagicAttackMax": 53000,
+    "ArmorMax": 15000,
+    "MagicDefenseMax": 35000
+  },
+  {
+    "index": 34,
+    "name": "Celeste",
+    "Role": [
+      "Support"
+    ],
+    "Position": "Mid",
+    "Faction": "Mystery",
+    "Tier": "A",
+    "HealthMax": 700000,
+    "PhysicalAttackMax": 20000,
+    "MagicAttackMax": 50000,
+    "ArmorMax": 13000,
+    "MagicDefenseMax": 32000
+  },
+  {
+    "index": 35,
+    "name": "Amira",
+    "Role": [
+      "Support"
+    ],
+    "Position": "Mid",
+    "Faction": "Mystery",
+    "Tier": "S",
+    "HealthMax": 850000,
+    "PhysicalAttackMax": 23000,
+    "MagicAttackMax": 55000,
+    "ArmorMax": 14000,
+    "MagicDefenseMax": 36000
+  },
+  {
+    "index": 36,
+    "name": "Kai",
+    "Role": [
+      "Support"
+    ],
+    "Position": "Mid",
+    "Faction": "Nature",
+    "Tier": "S+",
+    "HealthMax": 900000,
+    "PhysicalAttackMax": 25000,
+    "MagicAttackMax": 58000,
+    "ArmorMax": 15000,
+    "MagicDefenseMax": 38000
+  },
+  {
+    "index": 37,
+    "name": "Isaac",
+    "Role": [
+      "Support"
+    ],
+    "Position": "Mid",
+    "Faction": "Progress",
+    "Tier": "A",
+    "HealthMax": 700000,
+    "PhysicalAttackMax": 20000,
+    "MagicAttackMax": 50000,
+    "ArmorMax": 13000,
+    "MagicDefenseMax": 32000
+  },
+  {
+    "index": 38,
+    "name": "Jhu",
+    "Role": [
+      "Support"
+    ],
+    "Position": "Mid",
+    "Faction": "Nature",
+    "Tier": "B",
+    "HealthMax": 650000,
+    "PhysicalAttackMax": 18000,
+    "MagicAttackMax": 45000,
+    "ArmorMax": 12000,
+    "MagicDefenseMax": 30000
+  },
+  {
+    "index": 39,
+    "name": "Nebula",
+    "Role": [
+      "Support"
+    ],
+    "Position": "Mid",
+    "Faction": "Progress",
+    "Tier": "S",
+    "HealthMax": 800000,
+    "PhysicalAttackMax": 24000,
+    "MagicAttackMax": 53000,
+    "ArmorMax": 15000,
+    "MagicDefenseMax": 35000
+  },
+  {
+    "index": 40,
+    "name": "Sebastian",
+    "Role": [
+      "Support"
+    ],
+    "Position": "Mid",
+    "Faction": "Progress",
+    "Tier": "S",
+    "HealthMax": 800000,
+    "PhysicalAttackMax": 24000,
+    "MagicAttackMax": 53000,
+    "ArmorMax": 15000,
+    "MagicDefenseMax": 35000
+  },
+  {
+    "index": 41,
+    "name": "Mojo",
+    "Role": [
+      "Support"
+    ],
+    "Position": "Mid",
+    "Faction": "Nature",
+    "Tier": "A",
+    "HealthMax": 700000,
+    "PhysicalAttackMax": 20000,
+    "MagicAttackMax": 50000,
+    "ArmorMax": 13000,
+    "MagicDefenseMax": 32000
+  },
+  {
+    "index": 42,
+    "name": "Heidi",
+    "Role": [
+      "Support"
+    ],
+    "Position": "Mid",
+    "Faction": "Mystery",
+    "Tier": "S+",
+    "HealthMax": 900000,
+    "PhysicalAttackMax": 25000,
+    "MagicAttackMax": 58000,
+    "ArmorMax": 15000,
+    "MagicDefenseMax": 38000
+  },
+  {
+    "index": 43,
+    "name": "Jorgen",
+    "Role": [
+      "Support"
+    ],
+    "Position": "Mid",
+    "Faction": "Chaos",
+    "Tier": "S",
+    "HealthMax": 850000,
+    "PhysicalAttackMax": 23000,
+    "MagicAttackMax": 54000,
+    "ArmorMax": 14000,
+    "MagicDefenseMax": 36000
+  },
+  {
+    "index": 44,
+    "name": "Soleil",
+    "Role": [
+      "Support"
+    ],
+    "Position": "Mid",
+    "Faction": "Honor",
+    "Tier": "S+",
+    "HealthMax": 900000,
+    "PhysicalAttackMax": 25000,
+    "MagicAttackMax": 58000,
+    "ArmorMax": 15000,
+    "MagicDefenseMax": 38000
+  },
+  {
+    "index": 45,
+    "name": "Xe'Sha",
+    "Role": [
+      "Mage"
+    ],
+    "Position": "Mid",
+    "Faction": "Chaos",
+    "Tier": "S",
+    "HealthMax": 850000,
+    "PhysicalAttackMax": 23000,
+    "MagicAttackMax": 54000,
+    "ArmorMax": 14000,
+    "MagicDefenseMax": 36000
+  },
+  {
+    "index": 46,
+    "name": "Folio",
+    "Role": [
+      "Mage"
+    ],
+    "Position": "Mid",
+    "Faction": "Mystery",
+    "Tier": "S+",
+    "HealthMax": 900000,
+    "PhysicalAttackMax": 25000,
+    "MagicAttackMax": 60000,
+    "ArmorMax": 15000,
+    "MagicDefenseMax": 40000
+  },
+  {
+    "index": 47,
+    "name": "Orion",
+    "Role": [
+      "Mage"
+    ],
+    "Position": "Back",
+    "Faction": "Progress",
+    "Tier": "B",
+    "HealthMax": 650000,
+    "PhysicalAttackMax": 18000,
+    "MagicAttackMax": 45000,
+    "ArmorMax": 12000,
+    "MagicDefenseMax": 30000
+  },
+  {
+    "index": 48,
+    "name": "Ginger",
+    "Role": [
+      "Marksman"
+    ],
+    "Position": "Back",
+    "Faction": "Progress",
+    "Tier": "A",
+    "HealthMax": 700000,
+    "PhysicalAttackMax": 45000,
+    "MagicAttackMax": 12000,
+    "ArmorMax": 13000,
+    "MagicDefenseMax": 25000
+  },
+  {
+    "index": 49,
+    "name": "Daredevil",
+    "Role": [
+      "Marksman"
+    ],
+    "Position": "Back",
+    "Faction": "Progress",
+    "Tier": "B",
+    "HealthMax": 600000,
+    "PhysicalAttackMax": 40000,
+    "MagicAttackMax": 10000,
+    "ArmorMax": 11000,
+    "MagicDefenseMax": 22000
+  },
+  {
+    "index": 50,
+    "name": "Lara Croft",
+    "Role": [
+      "Marksman"
+    ],
+    "Position": "Back",
+    "Faction": "Progress",
+    "Tier": "S+",
+    "HealthMax": 900000,
+    "PhysicalAttackMax": 60000,
+    "MagicAttackMax": 15000,
+    "ArmorMax": 15000,
+    "MagicDefenseMax": 40000
+  },
+  {
+    "index": 51,
+    "name": "Dark Star",
+    "Role": [
+      "Marksman"
+    ],
+    "Position": "Back",
+    "Faction": "Nature",
+    "Tier": "A",
+    "HealthMax": 700000,
+    "PhysicalAttackMax": 45000,
+    "MagicAttackMax": 12000,
+    "ArmorMax": 13000,
+    "MagicDefenseMax": 25000
+  },
+  {
+    "index": 52,
+    "name": "Lars",
+    "Role": [
+      "Mage"
+    ],
+    "Position": "Back",
+    "Faction": "Chaos",
+    "Tier": "S+",
+    "HealthMax": 900000,
+    "PhysicalAttackMax": 25000,
+    "MagicAttackMax": 60000,
+    "ArmorMax": 15000,
+    "MagicDefenseMax": 40000
+  },
+  {
+    "index": 53,
+    "name": "Astrid and Lucas",
+    "Role": [
+      "Marksman"
+    ],
+    "Position": "Back",
+    "Faction": "Progress",
+    "Tier": "A",
+    "HealthMax": 700000,
+    "PhysicalAttackMax": 45000,
+    "MagicAttackMax": 12000,
+    "ArmorMax": 13000,
+    "MagicDefenseMax": 25000
+  },
+  {
+    "index": 54,
+    "name": "Peech",
+    "Role": [
+      "Warrior"
+    ],
+    "Position": "Front",
+    "Faction": "Chaos",
+    "Tier": "S+",
+    "HealthMax": 1100000,
+    "PhysicalAttackMax": 55000,
+    "MagicAttackMax": 14000,
+    "ArmorMax": 45000,
+    "MagicDefenseMax": 21000
+  },
+  {
+    "index": 55,
+    "name": "Aidan",
+    "Role": [
+      "Healer"
+    ],
+    "Position": "Back",
+    "Faction": "Chaos",
+    "Tier": "S+",
+    "HealthMax": 734047,
+    "PhysicalAttackMax": 28103,
+    "MagicAttackMax": 147500,
+    "ArmorMax": 33178,
+    "MagicDefenseMax": 37662
+  },
+  {
+    "index": 56,
+    "name": "Cascade",
+    "Role": [
+      "Marksman"
+    ],
+    "Position": "Back",
+    "Faction": "Mystery",
+    "Tier": "S+",
+    "HealthMax": 900000,
+    "PhysicalAttackMax": 60000,
+    "MagicAttackMax": 15000,
+    "ArmorMax": 15000,
+    "MagicDefenseMax": 40000
+  },
+  {
+    "index": 57,
+    "name": "Cornelius",
+    "Role": [
+      "Mage"
+    ],
+    "Position": "Back",
+    "Faction": "Honor",
+    "Tier": "C",
+    "HealthMax": 600000,
+    "PhysicalAttackMax": 15000,
+    "MagicAttackMax": 40000,
+    "ArmorMax": 10000,
+    "MagicDefenseMax": 25000
+  },
+  {
+    "index": 58,
+    "name": "Faceless",
+    "Role": [
+      "Control"
+    ],
+    "Position": "Back",
+    "Faction": "Eternity",
+    "Tier": "S",
+    "HealthMax": 850000,
+    "PhysicalAttackMax": 23000,
+    "MagicAttackMax": 54000,
+    "ArmorMax": 14000,
+    "MagicDefenseMax": 36000
+  },
+  {
+    "index": 59,
+    "name": "Fox",
+    "Role": [
+      "Marksman"
+    ],
+    "Position": "Back",
+    "Faction": "Progress",
+    "Tier": "C",
+    "HealthMax": 600000,
+    "PhysicalAttackMax": 40000,
+    "MagicAttackMax": 10000,
+    "ArmorMax": 11000,
+    "MagicDefenseMax": 22000
+  },
+  {
+    "index": 60,
+    "name": "Lian",
+    "Role": [
+      "Control"
+    ],
+    "Position": "Back",
+    "Faction": "Mystery",
+    "Tier": "S",
+    "HealthMax": 850000,
+    "PhysicalAttackMax": 23000,
+    "MagicAttackMax": 54000,
+    "ArmorMax": 14000,
+    "MagicDefenseMax": 36000
+  },
+  {
+    "index": 61,
+    "name": "Phobos",
+    "Role": [
+      "Control"
+    ],
+    "Position": "Back",
+    "Faction": "Eternity",
+    "Tier": "S",
+    "HealthMax": 850000,
+    "PhysicalAttackMax": 23000,
+    "MagicAttackMax": 54000,
+    "ArmorMax": 14000,
+    "MagicDefenseMax": 36000
+  },
+  {
+    "index": 62,
+    "name": "Artemis",
+    "Role": [
+      "Marksman"
+    ],
+    "Position": "Back",
+    "Faction": "Honor",
+    "Tier": "A",
+    "HealthMax": 700000,
+    "PhysicalAttackMax": 45000,
+    "MagicAttackMax": 12000,
+    "ArmorMax": 13000,
+    "MagicDefenseMax": 25000
+  },
+  {
+    "index": 63,
+    "name": "Dorian",
+    "Role": [
+      "Healer"
+    ],
+    "Position": "Back",
+    "Faction": "Chaos",
+    "Tier": "A",
+    "HealthMax": 700000,
+    "PhysicalAttackMax": 20000,
+    "MagicAttackMax": 50000,
+    "ArmorMax": 13000,
+    "MagicDefenseMax": 32000
+  },
+  {
+    "index": 64,
+    "name": "Polaris",
+    "Role": [
+      "Support"
+    ],
+    "Position": "Mid",
+    "Faction": "Progress",
+    "Tier": "S+",
+    "HealthMax": 900000,
+    "PhysicalAttackMax": 25000,
+    "MagicAttackMax": 58000,
+    "ArmorMax": 15000,
+    "MagicDefenseMax": 38000
+  },
+  {
+    "index": 65,
+    "name": "Peppy",
+    "Role": [
+      "Control"
+    ],
+    "Position": "Back",
+    "Faction": "Chaos",
+    "Tier": "B",
+    "HealthMax": null,
+    "PhysicalAttackMax": null,
+    "MagicAttackMax": null,
+    "ArmorMax": null,
+    "MagicDefenseMax": null
+  },
+  {
+    "index": 66,
+    "name": "Jet",
+    "Role": [
+      "Healer"
+    ],
+    "Position": "Back",
+    "Faction": "Progress",
+    "Tier": "C",
+    "HealthMax": 600000,
+    "PhysicalAttackMax": 18000,
+    "MagicAttackMax": 40000,
+    "ArmorMax": 11000,
+    "MagicDefenseMax": 28000
+  },
+  {
+    "index": 67,
+    "name": "Thea",
+    "Role": [
+      "Healer"
+    ],
+    "Position": "Back",
+    "Faction": "Nature",
+    "Tier": "B",
+    "HealthMax": 650000,
+    "PhysicalAttackMax": 19000,
+    "MagicAttackMax": 42000,
+    "ArmorMax": 12000,
+    "MagicDefenseMax": 30000
+  },
+  {
+    "index": 68,
+    "name": "Fafnir",
+    "Role": [
+      "Support"
+    ],
+    "Position": "Back",
+    "Faction": "Honor",
+    "Tier": "S",
+    "HealthMax": 870057,
+    "PhysicalAttackMax": 79536,
+    "MagicAttackMax": 13187,
+    "ArmorMax": 63350,
+    "MagicDefenseMax": 39661
+  },
+  {
+    "index": 69,
+    "name": "Helios",
+    "Role": [
+      "Support"
+    ],
+    "Position": "Back",
+    "Faction": "Honor",
+    "Tier": "A",
+    "HealthMax": 700000,
+    "PhysicalAttackMax": 20000,
+    "MagicAttackMax": 50000,
+    "ArmorMax": 13000,
+    "MagicDefenseMax": 32000
+  },
+  {
+    "index": 70,
+    "name": "Lilith",
+    "Role": [
+      "Mage"
+    ],
+    "Position": "Back",
+    "Faction": "Chaos",
+    "Tier": "A",
+    "HealthMax": 700000,
+    "PhysicalAttackMax": 25000,
+    "MagicAttackMax": 60000,
+    "ArmorMax": 13000,
+    "MagicDefenseMax": 35000
+  },
+  {
+    "index": 71,
+    "name": "Martha",
+    "Role": [
+      "Healer"
+    ],
+    "Position": "Back",
+    "Faction": "Mystery",
+    "Tier": "A",
+    "HealthMax": 700000,
+    "PhysicalAttackMax": 20000,
+    "MagicAttackMax": 50000,
+    "ArmorMax": 13000,
+    "MagicDefenseMax": 32000
+  },
+  {
+    "index": 72,
+    "name": "Octavia",
+    "Role": [
+      "Marksman"
+    ],
+    "Position": "Back",
+    "Faction": "Eternity",
+    "Tier": "S+",
+    "HealthMax": 900000,
+    "PhysicalAttackMax": 60000,
+    "MagicAttackMax": 15000,
+    "ArmorMax": 15000,
+    "MagicDefenseMax": 40000
+  }
+]
+
+    

@@ -36,7 +36,7 @@ export async function getAllHeroes(): Promise<Hero[]> {
   if (!heroes) {
     return [];
   }
-  // kv.hgetall returns an object, so we get the values and parse them
+  // kv.hgetall returns an object of JSON strings, so we get the values and parse them
   return Object.values(heroes)
     .map(hero => JSON.parse(hero as string) as Hero)
     .sort((a, b) => a.index - b.index);
