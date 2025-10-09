@@ -1,4 +1,4 @@
-import { heroes, type Hero } from "@/lib/db";
+import { getAllHeroes, type Hero } from "@/lib/db";
 import {
   Table,
   TableBody,
@@ -11,14 +11,8 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { BookCopy } from "lucide-react";
 
-async function getHeroes(): Promise<Hero[]> {
-  // In a real app, you might fetch this from an API route that interacts with LokiDB.
-  // For this server component, we can directly access the collection.
-  return heroes.find();
-}
-
 export default async function Home() {
-  const heroData = await getHeroes();
+  const heroData = await getAllHeroes();
 
   const getTierBadgeVariant = (tier: string) => {
     if (tier.includes('S')) return 'default';
@@ -36,7 +30,7 @@ export default async function Home() {
               <BookCopy className="h-8 w-8 text-primary"/>
               <div>
                 <CardTitle className="text-3xl font-headline">Hero Database</CardTitle>
-                <CardDescription>Browse the list of heroes and their stats.</CardDescription>
+                <CardDescription>Browse the list of heroes and their stats via Vercel KV.</CardDescription>
               </div>
             </div>
           </CardHeader>

@@ -1,4 +1,4 @@
-import Loki from 'lokijs';
+import { kv } from '@vercel/kv';
 import data from './heroes-data.json';
 
 export type Hero = {
@@ -15,18 +15,35 @@ export type Hero = {
   MagicDefenseMax: number | null;
 };
 
-// Initialize database
-const db = new Loki('heroes.db');
-
-// Add a collection to the database
-let heroes = db.getCollection<Hero>('heroes');
-if (heroes === null) {
-  heroes = db.addCollection<Hero>('heroes', { unique: ['index', 'name'] });
+// Helper function to seed the database if it's empty
+async function seedData() {
+  const heroesExist = await kv.exists('heroes');
+  if (!heroesExist) {
+    console.log('Seeding database with initial hero data...');
+    // Use a pipeline to set all heroes in a single transaction
+    const pipe = kv.pipeline();
+    (data as Hero[]).forEach(hero => {
+      pipe.hset(`hero:${hero.index}`, hero);
+    });
+    // Also store a simple list of all hero keys for easy retrieval
+    const heroKeys = (data as Hero[]).map(hero => `hero:${hero.index}`);
+    pipe.set('heroes', heroKeys);
+    
+    await pipe.exec();
+    console.log('Database seeded.');
+  }
 }
 
-// Populate collection with data if it's empty
-if (heroes.count() === 0) {
-  heroes.insert(data as Hero[]);
-}
+// Function to get all heroes
+export async function getAllHeroes(): Promise<Hero[]> {
+  await seedData();
+  const heroKeys = await kv.get<string[]>('heroes');
 
-export { db, heroes };
+  if (!heroKeys || heroKeys.length === 0) {
+    return [];
+  }
+
+  const heroes = await kv.mget<Hero[]>(...heroKeys);
+  // Sort by index to maintain original order
+  return heroes.filter(Boolean).sort((a, b) => a.index - b.index);
+}
