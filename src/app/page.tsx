@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { getAllHeroes, type Hero } from "@/lib/db";
 import {
   Table,
@@ -12,12 +12,18 @@ import {
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { BookCopy, Search } from "lucide-react";
+import { BookCopy, Search, ArrowUp, ArrowDown } from "lucide-react";
 import { Input } from "@/components/ui/input";
+
+type SortConfig = {
+  key: keyof Hero;
+  direction: 'ascending' | 'descending';
+} | null;
 
 export default function Home() {
   const [heroes, setHeroes] = useState<Hero[]>([]);
   const [searchTerm, setSearchTerm] = useState("");
+  const [sortConfig, setSortConfig] = useState<SortConfig>({ key: 'index', direction: 'ascending' });
 
   useEffect(() => {
     // Fetch heroes from the local db file. This is a synchronous operation.
@@ -32,8 +38,52 @@ export default function Home() {
     return 'destructive';
   }
 
-  const filteredHeroes = heroes.filter(hero =>
-    hero.name.toLowerCase().includes(searchTerm.toLowerCase())
+  const sortedAndFilteredHeroes = useMemo(() => {
+    let sortableHeroes = [...heroes];
+    if (sortConfig !== null) {
+      sortableHeroes.sort((a, b) => {
+        const aValue = a[sortConfig.key];
+        const bValue = b[sortConfig.key];
+
+        if (aValue === null || aValue === undefined) return 1;
+        if (bValue === null || bValue === undefined) return -1;
+
+        if (aValue < bValue) {
+          return sortConfig.direction === 'ascending' ? -1 : 1;
+        }
+        if (aValue > bValue) {
+          return sortConfig.direction === 'ascending' ? 1 : -1;
+        }
+        return 0;
+      });
+    }
+
+    return sortableHeroes.filter(hero =>
+      hero.name.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+  }, [heroes, searchTerm, sortConfig]);
+
+  const requestSort = (key: keyof Hero) => {
+    let direction: 'ascending' | 'descending' = 'ascending';
+    if (sortConfig && sortConfig.key === key && sortConfig.direction === 'ascending') {
+      direction = 'descending';
+    }
+    setSortConfig({ key, direction });
+  };
+
+  const getSortIndicator = (key: keyof Hero) => {
+    if (!sortConfig || sortConfig.key !== key) {
+      return null;
+    }
+    return sortConfig.direction === 'ascending' ? <ArrowUp className="ml-2 h-4 w-4" /> : <ArrowDown className="ml-2 h-4 w-4" />;
+  };
+  
+  const SortableHeader = ({ sortKey, children }: { sortKey: keyof Hero; children: React.ReactNode }) => (
+    <TableHead onClick={() => requestSort(sortKey)} className="cursor-pointer">
+      <div className="flex items-center">
+        {children} {getSortIndicator(sortKey)}
+      </div>
+    </TableHead>
   );
 
   return (
@@ -66,25 +116,25 @@ export default function Home() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="w-[50px]">#</TableHead>
-                  <TableHead>Name</TableHead>
-                  <TableHead>Role</TableHead>
-                  <TableHead>Faction</TableHead>
-                  <TableHead>Position</TableHead>
-                  <TableHead className="text-center">Tier</TableHead>
-                  <TableHead className="text-right">Health</TableHead>
-                  <TableHead className="text-right">Phys. Attack</TableHead>
-                  <TableHead className="text-right">Magic Attack</TableHead>
-                  <TableHead className="text-right">Armor</TableHead>
-                  <TableHead className="text-right">Magic Resist</TableHead>
+                  <SortableHeader sortKey="index">#</SortableHeader>
+                  <SortableHeader sortKey="name">Name</SortableHeader>
+                  <SortableHeader sortKey="Role">Role</SortableHeader>
+                  <SortableHeader sortKey="Faction">Faction</SortableHeader>
+                  <SortableHeader sortKey="Position">Position</SortableHeader>
+                  <SortableHeader sortKey="Tier">Tier</SortableHeader>
+                  <SortableHeader sortKey="HealthMax">Health</SortableHeader>
+                  <SortableHeader sortKey="PhysicalAttackMax">Phys. Attack</SortableHeader>
+                  <SortableHeader sortKey="MagicAttackMax">Magic Attack</SortableHeader>
+                  <SortableHeader sortKey="ArmorMax">Armor</SortableHeader>
+                  <SortableHeader sortKey="MagicDefenseMax">Magic Resist</SortableHeader>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {filteredHeroes.map((hero) => (
+                {sortedAndFilteredHeroes.map((hero) => (
                   <TableRow key={hero.index}>
                     <TableCell className="font-medium text-muted-foreground">{hero.index}</TableCell>
                     <TableCell className="font-bold">{hero.name}</TableCell>
-                    <TableCell>{hero.Role.join(", ")}</TableCell>
+                    <TableCell>{Array.isArray(hero.Role) ? hero.Role.join(", ") : hero.Role}</TableCell>
                     <TableCell>{hero.Faction}</TableCell>
                     <TableCell>{hero.Position}</TableCell>
                     <TableCell className="text-center">
