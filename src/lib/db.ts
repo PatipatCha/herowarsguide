@@ -22,7 +22,8 @@ async function seedData() {
     console.log('Seeding database with initial hero data...');
     const pipeline = kv.pipeline();
     (heroData as Hero[]).forEach(hero => {
-      pipeline.hset('heroes', { [hero.index]: JSON.stringify(hero) });
+      // Use hset to store each hero object with its index as the field
+      pipeline.hset('heroes', { [hero.index]: hero });
     });
     await pipeline.exec();
     console.log('Database seeded successfully.');
@@ -36,8 +37,8 @@ export async function getAllHeroes(): Promise<Hero[]> {
   if (!heroes) {
     return [];
   }
-  // kv.hgetall returns an object of JSON strings, so we get the values and parse them
+  // kv.hgetall with ioredis returns an object where keys are fields and values are already objects.
+  // We just need to get the values and sort them.
   return Object.values(heroes)
-    .map(hero => JSON.parse(hero as string) as Hero)
-    .sort((a, b) => a.index - b.index);
+    .sort((a, b) => (a as Hero).index - (b as Hero).index) as Hero[];
 }
