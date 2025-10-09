@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useMemo } from "react";
+import { useMemo, useState } from "react";
 import { type Hero } from "@/lib/db";
 import * as XLSX from "xlsx";
 import {
@@ -23,11 +23,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useFirebase, useCollection, useMemoFirebase } from "@/firebase";
-import { collection, orderBy, query, OrderByDirection, doc, setDoc } from "firebase/firestore";
+import { collection, orderBy, query, OrderByDirection } from "firebase/firestore";
 import { Skeleton } from "@/components/ui/skeleton";
-import heroData from "@/lib/heroes-data.json";
-import { useToast } from "@/hooks/use-toast";
-
 
 type SortConfig = {
   key: keyof Hero;
@@ -37,8 +34,6 @@ type SortConfig = {
 export default function Home() {
   const [searchTerm, setSearchTerm] = useState("");
   const [sortConfig, setSortConfig] = useState<SortConfig>({ key: 'index', direction: 'asc' });
-  const [seeding, setSeeding] = useState(false);
-  const { toast } = useToast();
 
   const { firestore } = useFirebase();
   const heroesCollectionRef = useMemoFirebase(() => collection(firestore, "heroes"), [firestore]);
@@ -109,34 +104,6 @@ export default function Home() {
     const fileName = `hero-wars-guide.${format}`;
     XLSX.writeFile(workbook, fileName);
   };
-  
-  const handleSeedData = async () => {
-    setSeeding(true);
-    try {
-      if (!heroesCollectionRef) {
-        throw new Error("Firestore collection is not available.");
-      }
-      const promises = heroData.map(hero => {
-        const docRef = doc(heroesCollectionRef, hero.name.toLowerCase().replace(/\s/g, '-'));
-        return setDoc(docRef, hero);
-      });
-      await Promise.all(promises);
-      toast({
-        title: "Success!",
-        description: "Hero data has been seeded to Firestore.",
-      });
-    } catch (error) {
-      console.error("Error seeding data:", error);
-      toast({
-        variant: "destructive",
-        title: "Uh oh! Something went wrong.",
-        description: "There was a problem seeding the data. Check the console for details.",
-      });
-    } finally {
-      setSeeding(false);
-    }
-  };
-
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-background text-foreground p-4 md:p-8">
@@ -178,10 +145,6 @@ export default function Home() {
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
-                <Button onClick={handleSeedData} disabled={seeding || (heroes && heroes.length > 0)} variant="outline" size="sm">
-                  <UploadCloud className="mr-2 h-4 w-4" />
-                  {seeding ? 'Seeding...' : 'Seed Data to Firestore'}
-                </Button>
               </div>
             </div>
           </CardHeader>
