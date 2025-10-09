@@ -1,41 +1,32 @@
-import { JSONFileSyncPreset } from 'lowdb/node';
-import path from 'path';
+import Loki from 'lokijs';
+import data from './heroes-data.json';
 
-export type Admin = {
-  id: string;
-  adminName: string;
-  pin: string;
+export type Hero = {
+  index: number;
+  name: string;
+  Role: string[];
+  Position: string;
+  Faction: string;
+  Tier: string;
+  HealthMax: number | null;
+  PhysicalAttackMax: number | null;
+  MagicAttackMax: number | null;
+  ArmorMax: number | null;
+  MagicDefenseMax: number | null;
 };
 
-type Data = {
-  superAdmin: {
-    pin: string;
-  };
-  admins: Admin[];
-};
+// Initialize database
+const db = new Loki('heroes.db');
 
-const defaultData: Data = {
-  superAdmin: {
-    pin: '123456',
-  },
-  admins: [
-    { id: '1', adminName: 'Default Admin 1', pin: '111111' },
-    { id: '2', adminName: 'Default Admin 2', pin: '222222' },
-  ],
-};
-
-const isProduction = process.env.NODE_ENV === 'production';
-let filePath: string;
-
-if (isProduction) {
-  // In a serverless environment, use the temporary directory for writes.
-  filePath = '/tmp/db.json';
-} else {
-  // In development, use a local file in the project root.
-  filePath = path.join(process.cwd(), 'db.json');
+// Add a collection to the database
+let heroes = db.getCollection<Hero>('heroes');
+if (heroes === null) {
+  heroes = db.addCollection<Hero>('heroes', { unique: ['index', 'name'] });
 }
 
-const db = JSONFileSyncPreset<Data>(filePath, defaultData);
-db.write()
+// Populate collection with data if it's empty
+if (heroes.count() === 0) {
+  heroes.insert(data as Hero[]);
+}
 
-export { db };
+export { db, heroes };
