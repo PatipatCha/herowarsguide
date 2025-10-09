@@ -23,22 +23,27 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useFirebase, useCollection, useMemoFirebase } from "@/firebase";
-import { collection, orderBy, query } from "firebase/firestore";
+import { collection, orderBy, query, OrderByDirection } from "firebase/firestore";
 import { Skeleton } from "@/components/ui/skeleton";
 
 type SortConfig = {
   key: keyof Hero;
-  direction: 'ascending' | 'descending';
+  direction: OrderByDirection;
 } | null;
 
 export default function Home() {
   const [searchTerm, setSearchTerm] = useState("");
-  const [sortConfig, setSortConfig] = useState<SortConfig>({ key: 'index', direction: 'ascending' });
+  const [sortConfig, setSortConfig] = useState<SortConfig>({ key: 'index', direction: 'asc' });
   const [seeding, setSeeding] = useState(false);
 
   const { firestore } = useFirebase();
   const heroesCollectionRef = useMemoFirebase(() => collection(firestore, "heroes"), [firestore]);
-  const heroesQuery = useMemoFirebase(() => query(heroesCollectionRef, orderBy(sortConfig?.key ?? 'index', sortConfig?.direction ?? 'asc')), [heroesCollectionRef, sortConfig]);
+  
+  const heroesQuery = useMemoFirebase(
+    () => query(heroesCollectionRef, orderBy(sortConfig?.key ?? 'index', sortConfig?.direction)),
+    [heroesCollectionRef, sortConfig]
+  );
+  
   const { data: heroes, isLoading } = useCollection<Hero>(heroesQuery);
 
   const getTierBadgeVariant = (tier: string) => {
@@ -48,20 +53,17 @@ export default function Home() {
     return 'destructive';
   }
 
-  const sortedAndFilteredHeroes = useMemo(() => {
+  const filteredHeroes = useMemo(() => {
     if (!heroes) return [];
-    
-    let sortableHeroes = [...heroes];
-
-    return sortableHeroes.filter(hero =>
+    return heroes.filter(hero =>
       hero.name.toLowerCase().includes(searchTerm.toLowerCase())
     );
   }, [heroes, searchTerm]);
 
   const requestSort = (key: keyof Hero) => {
-    let direction: 'ascending' | 'descending' = 'ascending';
-    if (sortConfig && sortConfig.key === key && sortConfig.direction === 'ascending') {
-      direction = 'descending';
+    let direction: OrderByDirection = 'asc';
+    if (sortConfig && sortConfig.key === key && sortConfig.direction === 'asc') {
+      direction = 'desc';
     }
     setSortConfig({ key, direction });
   };
@@ -70,7 +72,7 @@ export default function Home() {
     if (!sortConfig || sortConfig.key !== key) {
       return null;
     }
-    return sortConfig.direction === 'ascending' ? <ArrowUp className="ml-2 h-4 w-4" /> : <ArrowDown className="ml-2 h-4 w-4" />;
+    return sortConfig.direction === 'asc' ? <ArrowUp className="ml-2 h-4 w-4" /> : <ArrowDown className="ml-2 h-4 w-4" />;
   };
 
   const SortableHeader = ({ sortKey, children }: { sortKey: keyof Hero; children: React.ReactNode }) => (
@@ -82,7 +84,7 @@ export default function Home() {
   );
 
   const handleExport = (format: 'csv' | 'xlsx') => {
-    const dataToExport = sortedAndFilteredHeroes.map(hero => ({
+    const dataToExport = filteredHeroes.map(hero => ({
       '#': hero.index,
       Name: hero.name,
       Role: Array.isArray(hero.Role) ? hero.Role.join(", ") : hero.Role,
@@ -163,7 +165,7 @@ export default function Home() {
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
-                <Button onClick={handleSeedData} disabled={seeding} variant="outline" size="sm">
+                <Button onClick={handleSeedData} disabled={seeding || (heroes && heroes.length > 0)} variant="outline" size="sm">
                   <UploadCloud className="mr-2 h-4 w-4" />
                   {seeding ? 'Seeding...' : 'Seed Data to Firestore'}
                 </Button>
@@ -198,7 +200,7 @@ export default function Home() {
                         </TableRow>
                     ))
                 )}
-                {!isLoading && sortedAndFilteredHeroes.map((hero) => (
+                {!isLoading && filteredHeroes.map((hero) => (
                   <TableRow key={hero.id}>
                     <TableCell className="font-medium text-muted-foreground">{hero.index}</TableCell>
                     <TableCell className="font-bold">{hero.name}</TableCell>

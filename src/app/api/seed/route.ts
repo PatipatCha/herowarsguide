@@ -1,40 +1,17 @@
 'use server';
 import { NextResponse } from 'next/server';
-import { initializeApp } from 'firebase-admin/app';
-import { getFirestore } from 'firebase-admin/firestore';
-import { credential } from 'firebase-admin';
+import { initializeFirebase } from '@/firebase/server';
+import { collection, writeBatch, doc } from 'firebase/firestore';
 import heroData from '@/lib/heroes-data.json';
 
-// Check if the app is already initialized to avoid re-initialization
-let app;
-if (!process.env.FIREBASE_ADMIN_SDK) {
-  console.log('Firebase Admin SDK config not found, skipping initialization.');
-} else {
-  try {
-    const serviceAccount = JSON.parse(process.env.FIREBASE_ADMIN_SDK);
-    app = initializeApp({
-      credential: credential.cert(serviceAccount),
-    });
-  } catch (e) {
-    console.error('Failed to parse FIREBASE_ADMIN_SDK', e);
-  }
-}
-
 export async function GET() {
-  if (!app) {
-    return NextResponse.json(
-      { ok: false, message: 'Firebase Admin SDK not initialized.' },
-      { status: 500 }
-    );
-  }
-
-  const db = getFirestore(app);
-  const heroesCollection = db.collection('heroes');
+  const { firestore } = initializeFirebase();
+  const heroesCollection = collection(firestore, 'heroes');
 
   try {
-    const batch = db.batch();
+    const batch = writeBatch(firestore);
     heroData.forEach((hero) => {
-      const docRef = heroesCollection.doc(hero.name.toLowerCase().replace(/\s/g, '-'));
+      const docRef = doc(heroesCollection, hero.name.toLowerCase().replace(/\s/g, '-'));
       batch.set(docRef, hero);
     });
     await batch.commit();

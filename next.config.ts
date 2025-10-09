@@ -30,6 +30,13 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  experimental: {
+    serverComponentsExternalPackages: [
+      '@firebase/app',
+      '@firebase/auth',
+      '@firebase/firestore',
+    ],
+  },
 };
 
 export default nextConfig;
