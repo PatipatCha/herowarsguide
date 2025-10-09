@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
-import { getAllHeroes, type Hero } from "@/lib/db";
+import { type Hero } from "@/lib/db";
 import * as XLSX from "xlsx";
 import {
   Table,
@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { BookCopy, Search, ArrowUp, ArrowDown, Download } from "lucide-react";
+import { BookCopy, Search, ArrowUp, ArrowDown, Download, UploadCloud } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
@@ -22,6 +22,9 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useFirebase, useCollection, useMemoFirebase } from "@/firebase";
+import { collection, orderBy, query } from "firebase/firestore";
+import { Skeleton } from "@/components/ui/skeleton";
 
 type SortConfig = {
   key: keyof Hero;
@@ -29,14 +32,14 @@ type SortConfig = {
 } | null;
 
 export default function Home() {
-  const [heroes, setHeroes] = useState<Hero[]>([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [sortConfig, setSortConfig] = useState<SortConfig>({ key: 'index', direction: 'ascending' });
+  const [seeding, setSeeding] = useState(false);
 
-  useEffect(() => {
-    const heroData = getAllHeroes();
-    setHeroes(heroData);
-  }, []);
+  const { firestore } = useFirebase();
+  const heroesCollectionRef = useMemoFirebase(() => collection(firestore, "heroes"), [firestore]);
+  const heroesQuery = useMemoFirebase(() => query(heroesCollectionRef, orderBy(sortConfig?.key ?? 'index', sortConfig?.direction ?? 'asc')), [heroesCollectionRef, sortConfig]);
+  const { data: heroes, isLoading } = useCollection<Hero>(heroesQuery);
 
   const getTierBadgeVariant = (tier: string) => {
     if (tier.includes('S')) return 'default';
@@ -46,29 +49,14 @@ export default function Home() {
   }
 
   const sortedAndFilteredHeroes = useMemo(() => {
+    if (!heroes) return [];
+    
     let sortableHeroes = [...heroes];
-    if (sortConfig !== null) {
-      sortableHeroes.sort((a, b) => {
-        const aValue = a[sortConfig.key];
-        const bValue = b[sortConfig.key];
-
-        if (aValue === null || aValue === undefined) return 1;
-        if (bValue === null || bValue === undefined) return -1;
-
-        if (aValue < bValue) {
-          return sortConfig.direction === 'ascending' ? -1 : 1;
-        }
-        if (aValue > bValue) {
-          return sortConfig.direction === 'ascending' ? 1 : -1;
-        }
-        return 0;
-      });
-    }
 
     return sortableHeroes.filter(hero =>
       hero.name.toLowerCase().includes(searchTerm.toLowerCase())
     );
-  }, [heroes, searchTerm, sortConfig]);
+  }, [heroes, searchTerm]);
 
   const requestSort = (key: keyof Hero) => {
     let direction: 'ascending' | 'descending' = 'ascending';
@@ -115,6 +103,25 @@ export default function Home() {
     const fileName = `hero-wars-guide.${format}`;
     XLSX.writeFile(workbook, fileName);
   };
+  
+  const handleSeedData = async () => {
+    setSeeding(true);
+    try {
+      const response = await fetch('/api/seed');
+      const result = await response.json();
+      if (result.ok) {
+        alert('Data seeded successfully!');
+      } else {
+        alert(`Failed to seed data: ${result.message}`);
+      }
+    } catch (error) {
+      console.error('Error seeding data:', error);
+      alert('An error occurred while seeding data.');
+    } finally {
+      setSeeding(false);
+    }
+  };
+
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-background text-foreground p-4 md:p-8">
@@ -126,7 +133,7 @@ export default function Home() {
                 <BookCopy className="h-8 w-8 text-primary"/>
                 <div>
                   <CardTitle className="text-3xl font-headline">Hero Wars Guide</CardTitle>
-                  <CardDescription>Browse the list of heroes and their stats.</CardDescription>
+                  <CardDescription>Browse the list of heroes and their stats from Firestore.</CardDescription>
                 </div>
               </div>
               <div className="flex items-center gap-2">
@@ -156,6 +163,10 @@ export default function Home() {
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
+                <Button onClick={handleSeedData} disabled={seeding} variant="outline" size="sm">
+                  <UploadCloud className="mr-2 h-4 w-4" />
+                  {seeding ? 'Seeding...' : 'Seed Data to Firestore'}
+                </Button>
               </div>
             </div>
           </CardHeader>
@@ -178,8 +189,17 @@ export default function Home() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {sortedAndFilteredHeroes.map((hero) => (
-                  <TableRow key={hero.index}>
+                {isLoading && (
+                    Array.from({ length: 10 }).map((_, i) => (
+                        <TableRow key={i}>
+                            <TableCell colSpan={11}>
+                                <Skeleton className="h-8 w-full" />
+                            </TableCell>
+                        </TableRow>
+                    ))
+                )}
+                {!isLoading && sortedAndFilteredHeroes.map((hero) => (
+                  <TableRow key={hero.id}>
                     <TableCell className="font-medium text-muted-foreground">{hero.index}</TableCell>
                     <TableCell className="font-bold">{hero.name}</TableCell>
                     <TableCell>{Array.isArray(hero.Role) ? hero.Role.join(", ") : hero.Role}</TableCell>
