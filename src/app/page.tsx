@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useMemo } from "react";
 import { getAllHeroes, type Hero } from "@/lib/db";
+import * as XLSX from "xlsx";
 import {
   Table,
   TableBody,
@@ -12,8 +13,15 @@ import {
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { BookCopy, Search, ArrowUp, ArrowDown } from "lucide-react";
+import { BookCopy, Search, ArrowUp, ArrowDown, Download } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 type SortConfig = {
   key: keyof Hero;
@@ -26,7 +34,6 @@ export default function Home() {
   const [sortConfig, setSortConfig] = useState<SortConfig>({ key: 'index', direction: 'ascending' });
 
   useEffect(() => {
-    // Fetch heroes from the local db file. This is a synchronous operation.
     const heroData = getAllHeroes();
     setHeroes(heroData);
   }, []);
@@ -77,7 +84,7 @@ export default function Home() {
     }
     return sortConfig.direction === 'ascending' ? <ArrowUp className="ml-2 h-4 w-4" /> : <ArrowDown className="ml-2 h-4 w-4" />;
   };
-  
+
   const SortableHeader = ({ sortKey, children }: { sortKey: keyof Hero; children: React.ReactNode }) => (
     <TableHead onClick={() => requestSort(sortKey)} className="cursor-pointer">
       <div className="flex items-center">
@@ -85,6 +92,29 @@ export default function Home() {
       </div>
     </TableHead>
   );
+
+  const handleExport = (format: 'csv' | 'xlsx') => {
+    const dataToExport = sortedAndFilteredHeroes.map(hero => ({
+      '#': hero.index,
+      Name: hero.name,
+      Role: Array.isArray(hero.Role) ? hero.Role.join(", ") : hero.Role,
+      Faction: hero.Faction,
+      Position: hero.Position,
+      Tier: hero.Tier,
+      Health: hero.HealthMax,
+      'Phys. Attack': hero.PhysicalAttackMax,
+      'Magic Attack': hero.MagicAttackMax,
+      Armor: hero.ArmorMax,
+      'Magic Resist': hero.MagicDefenseMax,
+    }));
+
+    const worksheet = XLSX.utils.json_to_sheet(dataToExport);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Heroes");
+    
+    const fileName = `hero-wars-guide.${format}`;
+    XLSX.writeFile(workbook, fileName);
+  };
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-background text-foreground p-4 md:p-8">
@@ -99,15 +129,33 @@ export default function Home() {
                   <CardDescription>Browse the list of heroes and their stats.</CardDescription>
                 </div>
               </div>
-              <div className="relative w-full md:w-64">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input
-                  type="search"
-                  placeholder="Search by name..."
-                  className="pl-10"
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                />
+              <div className="flex items-center gap-2">
+                <div className="relative w-full md:w-64">
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <Input
+                    type="search"
+                    placeholder="Search by name..."
+                    className="pl-10"
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                  />
+                </div>
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="outline">
+                      <Download className="mr-2 h-4 w-4" />
+                      Export
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent>
+                    <DropdownMenuItem onSelect={() => handleExport('csv')}>
+                      Export as CSV
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => handleExport('xlsx')}>
+                      Export as XLSX
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
               </div>
             </div>
           </CardHeader>
