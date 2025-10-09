@@ -45,7 +45,7 @@ export default function Home() {
               <div className="flex items-center gap-3">
                 <BookCopy className="h-8 w-8 text-primary"/>
                 <div>
-                  <CardTitle className="text-3xl font-headline">Hero Database</CardTitle>
+                  <CardTitle className="text-3xl font-headline">Hero Wars Guide</CardTitle>
                   <CardDescription>Browse the list of heroes and their stats.</CardDescription>
                 </div>
               </div>

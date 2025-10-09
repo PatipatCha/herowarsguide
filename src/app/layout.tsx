@@ -5,7 +5,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'J-APIDocs',
+  title: 'Hero Wars Guide',
   description: 'Your friendly Web API Documentation hub.',
 };
 
