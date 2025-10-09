@@ -1,0 +1,88 @@
+/**
+ * @fileoverview Firestore Security Rules for J-APIDocs.
+ *
+ * Core Philosophy:
+ * This ruleset enforces a strict ownership model for SuperAdmins and Admins.
+ * Only a SuperAdmin can manage their own Admin accounts.
+ * SuperAdmin and Admin data is segregated to maintain a clear security posture.
+ *
+ * Data Structure:
+ * /super_admins/{superAdminId}: Stores SuperAdmin credentials.
+ * /super_admins/{superAdminId}/admins/{adminId}: Stores Admin accounts created by a specific SuperAdmin.
+ *
+ * Key Security Decisions:
+ * - SuperAdmin access is restricted to the SuperAdmin with a matching ID.
+ * - Admin access is restricted to the SuperAdmin that owns the Admin account.
+ * - No public listing of SuperAdmins or Admins is allowed.
+ *
+ * Denormalization for Authorization:
+ * Admin documents include a 'superAdminId' field to allow authorization rules to directly verify ownership without additional `get()` calls to the SuperAdmin document.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Secure SuperAdmin documents. Only the SuperAdmin with the matching ID can read or write their own document.
+     * @path /super_admins/{superAdminId}
+     * @allow (get) Authenticated SuperAdmin can read their own document. Example: request.auth.uid == 'superAdmin123'
+     * @allow (create) Authenticated SuperAdmin can create their own document if the ID matches. Example: request.auth.uid == 'superAdmin123'
+     * @allow (update) Authenticated SuperAdmin can update their own document if the ID matches. Example: request.auth.uid == 'superAdmin123'
+     * @allow (delete) Authenticated SuperAdmin can delete their own document if the ID matches. Example: request.auth.uid == 'superAdmin123'
+     * @deny (get) Authenticated user attempts to read a SuperAdmin document that doesn't belong to them. Example: request.auth.uid == 'otherUser'
+     * @deny (create) Unauthenticated user attempts to create a SuperAdmin document.
+     * @deny (update) Authenticated user attempts to update a SuperAdmin document that doesn't belong to them. Example: request.auth.uid == 'otherUser'
+     * @deny (delete) Authenticated user attempts to delete a SuperAdmin document that doesn't belong to them. Example: request.auth.uid == 'otherUser'
+     * @principle Enforces document ownership for reads and writes to SuperAdmin documents.
+     */
+    match /super_admins/{superAdminId} {
+      allow get: if isSignedIn() && isOwner(superAdminId);
+      allow list: if false;
+      allow create: if isSignedIn() && isOwner(superAdminId) && request.resource.data.id == superAdminId;
+      allow update: if isSignedIn() && isExistingOwner(superAdminId) && request.resource.data.id == resource.data.id;
+      allow delete: if isSignedIn() && isExistingOwner(superAdminId);
+    }
+
+    /**
+     * @description Secure Admin documents under a SuperAdmin. Only the owning SuperAdmin can manage their Admins.
+     * @path /super_admins/{superAdminId}/admins/{adminId}
+     * @allow (get) Authenticated SuperAdmin can read their own Admin documents. Example: request.auth.uid == 'superAdmin123'
+     * @allow (create) Authenticated SuperAdmin can create an Admin document under their ID. Example: request.auth.uid == 'superAdmin123'
+     * @allow (update) Authenticated SuperAdmin can update their own Admin documents. Example: request.auth.uid == 'superAdmin123'
+     * @allow (delete) Authenticated SuperAdmin can delete their own Admin documents. Example: request.auth.uid == 'superAdmin123'
+     * @deny (get) Authenticated user attempts to read an Admin document that doesn't belong to them. Example: request.auth.uid == 'otherUser'
+     * @deny (create) Unauthenticated user attempts to create an Admin document.
+     * @deny (update) Authenticated user attempts to update an Admin document that doesn't belong to them. Example: request.auth.uid == 'otherUser'
+     * @deny (delete) Authenticated user attempts to delete an Admin document that doesn't belong to them. Example: request.auth.uid == 'otherUser'
+     * @principle Enforces document ownership for reads and writes to Admin documents, scoped to the owning SuperAdmin.
+     */
+    match /super_admins/{superAdminId}/admins/{adminId} {
+      allow get: if isSignedIn() && isSuperAdminOwnerOfAdmin(superAdminId);
+      allow list: if isSignedIn() && isOwner(superAdminId);
+      allow create: if isSignedIn() && isOwner(superAdminId) && request.resource.data.superAdminId == superAdminId;
+      allow update: if isSignedIn() && isExistingSuperAdminOwnerOfAdmin(superAdminId) && request.resource.data.superAdminId == resource.data.superAdminId;
+      allow delete: if isSignedIn() && isExistingSuperAdminOwnerOfAdmin(superAdminId);
+    }
+
+    // Define helper functions to improve readability and maintainability.
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+
+    function isExistingOwner(userId) {
+        return isOwner(userId) && resource != null;
+    }
+
+    function isSuperAdminOwnerOfAdmin(superAdminId) {
+      return request.auth.uid == superAdminId;
+    }
+
+    function isExistingSuperAdminOwnerOfAdmin(superAdminId) {
+        return isSuperAdminOwnerOfAdmin(superAdminId) && resource != null;
+    }
+  }
+}

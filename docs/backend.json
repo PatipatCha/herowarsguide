@@ -1,0 +1,96 @@
+{
+  "entities": {
+    "SuperAdmin": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "SuperAdmin",
+      "type": "object",
+      "description": "Represents a super administrator user in the J-APIDocs application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the SuperAdmin entity."
+        },
+        "pin": {
+          "type": "string",
+          "description": "The 6-digit PIN code for the super administrator account."
+        }
+      },
+      "required": [
+        "id",
+        "pin"
+      ]
+    },
+    "Admin": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Admin",
+      "type": "object",
+      "description": "Represents an administrator user in the J-APIDocs application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Admin entity."
+        },
+        "adminName": {
+          "type": "string",
+          "description": "The name of the administrator."
+        },
+        "pin": {
+          "type": "string",
+          "description": "The 6-digit PIN code for the administrator account."
+        }
+      },
+      "required": [
+        "id",
+        "adminName",
+        "pin"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/super_admins/{superAdminId}",
+        "definition": {
+          "entityName": "SuperAdmin",
+          "schema": {
+            "$ref": "#/backend/entities/SuperAdmin"
+          },
+          "description": "Stores SuperAdmin credentials. Only accessible with correct PIN.",
+          "params": [
+            {
+              "name": "superAdminId",
+              "description": "Unique identifier for the SuperAdmin."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/super_admins/{superAdminId}/admins/{adminId}",
+        "definition": {
+          "entityName": "Admin",
+          "schema": {
+            "$ref": "#/backend/entities/Admin"
+          },
+          "description": "Stores Admin accounts created by a specific SuperAdmin. Includes denormalized 'superAdminId' for authorization independence.",
+          "params": [
+            {
+              "name": "superAdminId",
+              "description": "Unique identifier for the SuperAdmin who created the Admin."
+            },
+            {
+              "name": "adminId",
+              "description": "Unique identifier for the Admin."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "This Firestore structure is designed to manage SuperAdmins and Admins for the J-APIDocs application. It prioritizes authorization independence, clarity, and security. SuperAdmin documents are stored in a dedicated collection, while Admin documents are managed under a subcollection owned by SuperAdmins. This design allows easy management of roles and permissions. The authorization independence is achieved by avoiding `get()` calls in the rules, and QAPs are supported by segregating data into different collections based on the security posture."
+  }
+}
